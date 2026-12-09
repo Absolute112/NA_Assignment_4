@@ -9,7 +9,7 @@ Numerical Analysis, Assignment 4: composite trapezoidal and Simpson's rules, app
 | 1 |  | Problem 1: validation, convergence, exactness | newton_cotes.py (function rules, CountedFunction) |
 | 2 |  | Problem 1: tabulated-data rules | newton_cotes.py (data rules), final merge |
 | 3 |  | Application A: pendulum clock | applications.py (Part A) |
-| 4 |  | Application B: cardiac output | applications.py (Part B) |
+| 4 | Emaan Shahbaz | Application B: cardiac output | applications.py (Part B) |
 | 5 |  | Application C: solar energy | applications.py (Part C) |
 
 Files submitted: `newton_cotes.py`, `applications.py`, `bisection.py`, `solar_power_15min.csv`, `figures/` (`convergence.png`, `pendulum.png`, `pendulum_integrand.png`, `solar_power.png`), `report.md`.
@@ -138,6 +138,7 @@ composite_simpson needs a function it can evaluate at equally spaced times, but 
 ### (d) Rounding
 
 *Bound on the integral's error from 0.01 mg/L rounding, and whether the trapezoid vs Simpson gap is bigger than that bound.*
+
 Each reading can be off by at most 0.005 mg/L, and the weights add up to 24 seconds for both rules, so the largest rounding effect is `0.005 × 24 = 0.120 mg·s/L`.The two areas differ by 0.085 mg·s/L, which is smaller than the rounding bound and gives us little reason to prefer one result based on that difference.
 ---
 
