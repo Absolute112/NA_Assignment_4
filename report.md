@@ -138,8 +138,8 @@ composite_simpson needs a function it can evaluate at equally spaced times, but 
 ### (d) Rounding
 
 *Bound on the integral's error from 0.01 mg/L rounding, and whether the trapezoid vs Simpson gap is bigger than that bound.*
-
 Each reading can be off by at most 0.005 mg/L, and the weights add up to 24 seconds for both rules, so the largest rounding effect is `0.005 × 24 = 0.120 mg·s/L`.The two areas differ by 0.085 mg·s/L, which is smaller than the rounding bound and gives us little reason to prefer one result based on that difference.
+
 ---
 
 ## Application C: Solar energy
