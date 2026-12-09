@@ -1,1 +1,208 @@
+# Assignment 4 Report: Numerical Integration
 
+Numerical Analysis, Assignment 4: composite trapezoidal and Simpson's rules, applied to horology, cardiology and solar energy.
+
+## Group and files
+
+| Member | Name | Report section(s) | Code |
+| --- | --- | --- | --- |
+| 1 |  | Problem 1: validation, convergence, exactness | newton_cotes.py (function rules, CountedFunction) |
+| 2 |  | Problem 1: tabulated-data rules | newton_cotes.py (data rules), final merge |
+| 3 |  | Application A: pendulum clock | applications.py (Part A) |
+| 4 |  | Application B: cardiac output | applications.py (Part B) |
+| 5 |  | Application C: solar energy | applications.py (Part C) |
+
+Files submitted: `newton_cotes.py`, `applications.py`, `bisection.py`, `solar_power_15min.csv`, `figures/` (`convergence.png`, `pendulum.png`, `pendulum_integrand.png`, `solar_power.png`), `report.md`.
+
+---
+
+## Problem 1: Composite Newton–Cotes rules
+
+*Members 1 and 2. Start with one sentence summing up the result, e.g. both rules hit their expected order on smooth integrands and drop to about 1.5 on √x.*
+
+### Implementation
+
+*Member 2: two or three sentences on `trapezoid_data` and `simpson_data`: varying spacing, how runs are split, what happens to a leftover panel.*
+
+### (i) Validation, n = 64
+
+| Integral | Exact value | Trapezoid | Trapezoid abs. error | Simpson | Simpson abs. error |
+| --- | --- | --- | --- | --- | --- |
+| I1 = ∫ sin x, [0, π] | 2 |  |  |  |  |
+| I2 = ∫ e^(−x²), [0, 1] | 0.746824132812427 |  |  |  |  |
+| I3 = ∫ √x, [0, 1] | 2/3 |  |  |  |  |
+
+### (ii) Order of convergence
+
+![Convergence of trapezoid and Simpson on I1, I2, I3](figures/convergence.png)
+
+| Integral | Observed p, trapezoid | Observed p, Simpson | Expected p |
+| --- | --- | --- | --- |
+| I1 |  |  | 2 / 4 |
+| I2 |  |  | 2 / 4 |
+| I3 |  |  | 2 / 4 |
+
+*Explain why I3 gives p ≈ 1.5 for both rules: which assumption in the error formulas fails for √x near 0?*
+
+### (iii) Exactness
+
+| Integrand on [0, 2] | Exact | Simpson, n = 2 | Error |
+| --- | --- | --- | --- |
+| x³ | 4 |  |  |
+| x⁴ | 6.4 |  |  |
+
+*Explain why a rule built from a quadratic is still exact for cubics.*
+
+---
+
+## Application A: Pendulum clock
+
+*Member 3. Open with the headline result, e.g. seconds lost per day at 10°.*
+
+**Method choice:** *which rule and why (f can be evaluated anywhere, smooth for small θ0).*
+
+### (a) T/T0 across amplitudes
+
+| θ0 (°) | Final n | T/T0 | % T exceeds T0 |
+| --- | --- | --- | --- |
+| 5 |  |  |  |
+| 10 |  |  |  |
+| 20 |  |  |  |
+| 30 |  |  |  |
+| 45 |  |  |  |
+| 60 |  |  |  |
+| 90 |  |  |  |
+| 120 |  |  |  |
+| 150 |  |  |  |
+| 170 |  |  |  |
+| 179 |  |  |  |
+
+![Percentage by which T exceeds T0 against amplitude](figures/pendulum.png)
+
+### (b) Time lost per day
+
+*Seconds lost per day at 10° and at 4°, and whether a customer would notice within a week.*
+
+### (c) Amplitude where T0 is 1% wrong
+
+*Amplitude to 0.01°, found with bisection from Assignment 2. Explain why the integration error must be much smaller than the bisection tolerance.*
+
+### (d) The hard case, θ0 = 179°
+
+| Rule | K at n = 16 | Relative error, n = 16 | Evaluations for rel. error < 1e-6 |
+| --- | --- | --- | --- |
+| Trapezoid |  |  |  |
+| Simpson |  |  |  |
+
+![Integrand near φ = π/2 at θ0 = 179°](figures/pendulum_integrand.png)
+
+*Explain why 179° is much harder than 10°, and why trapezoid may need fewer evaluations than Simpson (use f′(0) and f′(π/2)).*
+
+---
+
+## Application B: Cardiac output
+
+*Member 4. Open with the CO value and whether it is in the normal 4–8 L/min range.*
+
+**Method choice:** *which rule and why (tabulated data, spacing changes from 1 s to 2 s).*
+
+### (a) Integral and CO
+
+| Method | ∫ c dt (mg·s/L) | CO (L/min) |
+| --- | --- | --- |
+| trapezoid_data |  |  |
+| simpson_data |  |  |
+| Wrong spacing, all 1 s (part b) |  |  |
+
+Runs detected by `simpson_data`:
+
+| x_start (s) | x_end (s) | h (s) | Panels |
+| --- | --- | --- | --- |
+|  |  |  |  |
+|  |  |  |  |
+
+Leftover panels done by trapezoid: 
+
+### (b) Wrong spacing
+
+*Percentage error from treating all readings as 1 s apart, and whether it could change a clinical decision.*
+
+### (c) Why simpson_data, not composite_simpson
+
+*Why `composite_simpson(f, a, b, n)` can't be applied to this data, and whether halving the spacing is possible.*
+
+### (d) Rounding
+
+*Bound on the integral's error from 0.01 mg/L rounding, and whether the trapezoid vs Simpson gap is bigger than that bound.*
+
+---
+
+## Application C: Solar energy
+
+*Member 5. Open with the day's energy and how much the hourly app misses per month.*
+
+**Method choice:** *which rule and why (tabulated data with kinks at sunrise, sunset and clouds).*
+
+### (a) and (b) Energy at three sampling rates
+
+| Sampling | Trapezoid E (kWh) | Simpson E (kWh) |
+| --- | --- | --- |
+| 15 min (97 readings) |  |  |
+| 30 min |  |  |
+| Hourly |  |  |
+
+![15-minute and hourly solar power over the day](figures/solar_power.png)
+
+### (c) What the hourly app misses
+
+*Energy missed per month (30 days) vs the 15-min trapezoid result. Is it the integration rule or the sampling? Point to the plot.*
+
+### (d) Why higher order isn't better here
+
+*Use Simpson's error formula (f⁽⁴⁾) to explain the trapezoid vs Simpson gap at sunrise, sunset and cloud edges.*
+
+---
+
+## Design Decisions
+
+*Owner: ______. Keep each point to two or three sentences.*
+
+- **Detecting runs of equal spacing:** *how consecutive h values are compared using `spacing_rtol`, and how a run ends.*
+- **Deciding that doubling n has converged:** *the stopping test (two successive results within 1e-10) and any cap on n.*
+- **Counting function evaluations:** *how `CountedFunction` counts every point when called on an array.*
+
+## Method-Selection Summary
+
+*Owner: ______. Fill in so a classmate can pick a rule for a new problem.*
+
+| Situation | Use | Why |
+| --- | --- | --- |
+| Function you can evaluate anywhere, smooth |  |  |
+| Function with weak derivatives at an end (e.g. √x) |  |  |
+| Periodic-like integrand, f′ = 0 at both ends |  |  |
+| Tabulated data, equal spacing |  |  |
+| Tabulated data, spacing changes |  |  |
+| Data with kinks or noise |  |  |
+| Each evaluation is expensive |  |  |
+
+## Limitations
+
+*Owner: ______. Each member adds one bullet for cases their part handles poorly.*
+
+- Problem 1: 
+- Tabulated-data rules: 
+- Application A: 
+- Application B: 
+- Application C: 
+
+## AI Usage Declaration
+
+*Mandatory and must stay the final section. Each member fills their own row. If someone used no AI at all, write in their row: "No AI tools were used at any stage of this assignment."*
+
+| Member | Tool used | Which part of the assignment | Nature of the assistance (be specific) | Est. % of that part AI-assisted |
+| --- | --- | --- | --- | --- |
+| 1 |  |  |  |  |
+| 2 |  |  |  |  |
+| 3 |  |  |  |  |
+| 4 |  |  |  |  |
+| 5 |  |  |  |  |
