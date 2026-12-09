@@ -4,13 +4,13 @@ Numerical Analysis, Assignment 4: composite trapezoidal and Simpson's rules, app
 
 ## Group and files
 
-| Member | Name | Report section(s) | Code |
-| --- | --- | --- | --- |
-| 1 |  | Problem 1: validation, convergence, exactness | newton_cotes.py (function rules, CountedFunction) |
-| 2 |  | Problem 1: tabulated-data rules | newton_cotes.py (data rules), final merge |
-| 3 |  | Application A: pendulum clock | applications.py (Part A) |
-| 4 | Emaan Shahbaz | Application B: cardiac output | applications.py (Part B) |
-| 5 |  | Application C: solar energy | applications.py (Part C) |
+| Member | Name | ERP | Report section(s) | Code |
+| --- | --- | --- | --- | --- |
+| 1 | Abdul Ahad | 33478 |Problem 1: validation, convergence, exactness | newton_cotes.py (function rules, CountedFunction) |
+| 2 | Arham Shah | 33459 |Problem 1: tabulated-data rules | newton_cotes.py (data rules), final merge |
+| 3 | Muhammad Rufile | 33465 | Application A: pendulum clock | applications.py (Part A) |
+| 4 | Emaan Shahbaz | 31777 |Application B: cardiac output | applications.py (Part B) |
+| 5 | Nayab Mehmood | 33427 |Application C: solar energy | applications.py (Part C) |
 
 Files submitted: `newton_cotes.py`, `applications.py`, `bisection.py`, `solar_power_15min.csv`, `figures/` (`convergence.png`, `pendulum.png`, `pendulum_integrand.png`, `solar_power.png`), `report.md`.
 
@@ -170,15 +170,11 @@ Each reading can be off by at most 0.005 mg/L, and the weights add up to 24 seco
 
 ## Design Decisions
 
-*Owner: ______. Keep each point to two or three sentences.*
-
 - **Detecting runs of equal spacing:** *how consecutive h values are compared using `spacing_rtol`, and how a run ends.*
 - **Deciding that doubling n has converged:** *the stopping test (two successive results within 1e-10) and any cap on n.*
 - **Counting function evaluations:** *how `CountedFunction` counts every point when called on an array.*
 
 ## Method-Selection Summary
-
-*Owner: ______. Fill in so a classmate can pick a rule for a new problem.*
 
 | Situation | Use | Why |
 | --- | --- | --- |
@@ -192,8 +188,6 @@ Each reading can be off by at most 0.005 mg/L, and the weights add up to 24 seco
 
 ## Limitations
 
-*Owner: ______. Each member adds one bullet for cases their part handles poorly.*
-
 - Problem 1: 
 - Tabulated-data rules: 
 - Application A: 
@@ -206,8 +200,13 @@ Each reading can be off by at most 0.005 mg/L, and the weights add up to 24 seco
 
 | Member | Tool used | Which part of the assignment | Nature of the assistance (be specific) | Est. % of that part AI-assisted |
 | --- | --- | --- | --- | --- |
-| 1 |  |  |  |  |
-| 2 |  |  |  |  |
-| 3 |  |  |  |  |
-| 4 |  |  |  |  |
-| 5 |  |  |  |  |
+| 3 | Claude| report | Asked claude to distribute the workload between the members | 70 |
+| 3 | Claude | report | Had it build the skeleton for the report | 60 |
+| 1 | ChatGPT | newton | Understanding the sqaure root of x puzzle as to why it was giving that value | 40 |
+| 1 | ChatGPT |newton  | Understanding the vectorisation part | 38 |
+| 2 | Claude | newton | Double checking to ensure no edge cases were missed | 30 |
+| 2 | Claude | newton | Ensuring that the error messages were coorect | 20 |
+| 3 | Claude | Application A| Understanding how to set up and how to actually implement the problem | 37 |
+| 4 | Chatgpt | Application B | Understanding and experimenting with different bounds to see which fits best | 30 |
+| 5 | ChatGPT | Application C | Understanding at which points does Simpson not work as well, also checking the plots | 40 |
+|3 | Claude | report | Had it format every answer accordingly so it looks readable | 50 |
