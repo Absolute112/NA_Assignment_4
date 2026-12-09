@@ -47,7 +47,7 @@ class CountedFunction:
         self.count = 0
 
 
-def _check_inputs(f, a, b, n, smallest_n, needs_even=False):
+def check_inputs(f, a, b, n, smallest_n, needs_even=False):
     """Make sure f, a, b and n are usable before integrating.
 
     Parameters:
@@ -63,7 +63,7 @@ def _check_inputs(f, a, b, n, smallest_n, needs_even=False):
         ValueError if n isn't a whole number, is too small, is odd when it
         shouldn't be, or if a or b isn't a finite real number
     Example:
-        _check_inputs(np.sin, 0, 1, 2, 2, needs_even=True)   # passes
+        check_inputs(np.sin, 0, 1, 2, 2, needs_even=True)   # passes
     """
     if not callable(f):
         raise TypeError("f has to be a function")
@@ -94,7 +94,7 @@ def composite_trapezoid(f, a, b, n):
     Example:
         composite_trapezoid(lambda x: x, 0, 1, 4)   # 0.5
     """
-    _check_inputs(f, a, b, n, smallest_n=1)
+    check_inputs(f, a, b, n, smallest_n=1)
     h = (b - a) / n
     x = np.linspace(a, b, n + 1)
     y = np.broadcast_to(np.asarray(f(x), dtype=float), x.shape)
@@ -116,7 +116,7 @@ def composite_simpson(f, a, b, n):
     Example:
         composite_simpson(lambda x: x**3, 0, 2, 2)   # 4.0, exact for cubics
     """
-    _check_inputs(f, a, b, n, smallest_n=2, needs_even=True)
+    check_inputs(f, a, b, n, smallest_n=2, needs_even=True)
     h = (b - a) / n
     x = np.linspace(a, b, n + 1)
     y = np.broadcast_to(np.asarray(f(x), dtype=float), x.shape)
@@ -125,7 +125,7 @@ def composite_simpson(f, a, b, n):
     return float(h / 3 * (y[0] + 4 * odd + 2 * even + y[-1]))
 
 
-def _clean_table(x, y):
+def clean_table(x, y):
     """Check a table of (x, y) values and turn it into float arrays.
 
     Parameters:
@@ -137,7 +137,7 @@ def _clean_table(x, y):
         something is NaN or infinite, or x isn't strictly increasing (the
         message says where it goes wrong)
     Example:
-        _clean_table([0, 1, 2], [0, 1, 4])
+        clean_table([0, 1, 2], [0, 1, 4])
     """
     x = np.asarray(x, dtype=float)
     y = np.asarray(y, dtype=float)
@@ -173,13 +173,13 @@ def trapezoid_data(x, y):
     Example:
         trapezoid_data([0, 1, 3], [0, 1, 3])   # 4.5
     """
-    x, y = _clean_table(x, y)
+    x, y = clean_table(x, y)
     widths = np.diff(x)
     heights = (y[:-1] + y[1:]) / 2
     return float(np.sum(widths * heights))
 
 
-def _split_by_spacing(x, rtol):
+def split_by_spacing(x, rtol):
     """Break the table into stretches where the spacing stays the same.
 
     Two steps count as the same if they differ by less than rtol * step.
@@ -192,7 +192,7 @@ def _split_by_spacing(x, rtol):
     Raises:
         nothing
     Example:
-        _split_by_spacing(np.array([0., 1, 2, 4, 6]), 1e-9)
+        split_by_spacing(np.array([0., 1, 2, 4, 6]), 1e-9)
         # [(0, 2, 1.0), (2, 4, 2.0)]
     """
     steps = np.diff(x)
@@ -228,14 +228,14 @@ def simpson_data(x, y, spacing_rtol=1e-9):
     Example:
         simpson_data([0, 1, 2, 4, 6], [0, 1, 4, 16, 36])["value"]   # 72.0
     """
-    x, y = _clean_table(x, y)
+    x, y = clean_table(x, y)
     if not (np.isscalar(spacing_rtol) and np.isfinite(spacing_rtol) and spacing_rtol > 0):
         raise ValueError("spacing_rtol has to be a positive number")
 
     total = 0.0
     runs = []
     leftover = 0
-    for first, last, h in _split_by_spacing(x, spacing_rtol):
+    for first, last, h in split_by_spacing(x, spacing_rtol):
         panels = last - first
         usable = panels - panels % 2   # biggest even number of panels
         if usable > 0:
