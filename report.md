@@ -9,7 +9,7 @@ Numerical Analysis, Assignment 4: composite trapezoidal and Simpson's rules, app
 | 1 |  | Problem 1: validation, convergence, exactness | newton_cotes.py (function rules, CountedFunction) |
 | 2 |  | Problem 1: tabulated-data rules | newton_cotes.py (data rules), final merge |
 | 3 |  | Application A: pendulum clock | applications.py (Part A) |
-| 4 |  | Application B: cardiac output | applications.py (Part B) |
+| 4 | Emaan Shahbaz | Application B: cardiac output | applications.py (Part B) |
 | 5 |  | Application C: solar energy | applications.py (Part C) |
 
 Files submitted: `newton_cotes.py`, `applications.py`, `bisection.py`, `solar_power_15min.csv`, `figures/` (`convergence.png`, `pendulum.png`, `pendulum_integrand.png`, `solar_power.png`), `report.md`.
@@ -105,35 +105,40 @@ Files submitted: `newton_cotes.py`, `applications.py`, `bisection.py`, `solar_po
 *Member 4. Open with the CO value and whether it is in the normal 4–8 L/min range.*
 
 **Method choice:** *which rule and why (tabulated data, spacing changes from 1 s to 2 s).*
+I would use simpson_data because each group of readings has equal spacing and an even number of intervals, so Simpson's rule works across both groups.
+I also used trapezoid_data to compare the results because it uses the actual time between each pair of readings.
 
 ### (a) Integral and CO
 
 | Method | ∫ c dt (mg·s/L) | CO (L/min) |
 | --- | --- | --- |
-| trapezoid_data |  |  |
-| simpson_data |  |  |
-| Wrong spacing, all 1 s (part b) |  |  |
+| trapezoid_data | 49.51500 | 6.05877 |
+| simpson_data | 49.43000 | 6.06919 |
+| Wrong spacing, all 1 s (part b) | 47.86667 | 6.26741 |
 
 Runs detected by `simpson_data`:
 
 | x_start (s) | x_end (s) | h (s) | Panels |
 | --- | --- | --- | --- |
-|  |  |  |  |
-|  |  |  |  |
+| 0 | 12 | 1 | 12 |
+| 12 | 24 | 2 | 6 |
 
 Leftover panels done by trapezoid: 
 
 ### (b) Wrong spacing
 
 *Percentage error from treating all readings as 1 s apart, and whether it could change a clinical decision.*
+Assuming 1-second spacing gave a cardiac output of 6.26828 L/min with trapezoid and 6.26741 L/min with Simpson.These were 3.458% and 3.266% above their respective results from part (a), because the shorter intervals made the area smaller.Both results still fall in the normal range of 4–8 L/min, so the mistake would not change that judgment here, although it could for a value near either limit.
 
 ### (c) Why simpson_data, not composite_simpson
 
 *Why `composite_simpson(f, a, b, n)` can't be applied to this data, and whether halving the spacing is possible.*
+composite_simpson needs a function it can evaluate at equally spaced times, but the table only gives measurements and the spacing changes from 1 second to 2 seconds.Halving the spacing would require new measurements in between the existing ones, so the monitor would have to record the data more often.
 
 ### (d) Rounding
 
 *Bound on the integral's error from 0.01 mg/L rounding, and whether the trapezoid vs Simpson gap is bigger than that bound.*
+Each reading can be off by at most 0.005 mg/L, and the weights add up to 24 seconds for both rules, so the largest rounding effect is `0.005 × 24 = 0.120 mg·s/L`.The two areas differ by 0.085 mg·s/L, which is smaller than the rounding bound and gives us little reason to prefer one result based on that difference.
 
 ---
 
